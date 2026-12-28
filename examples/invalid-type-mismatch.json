@@ -1,0 +1,7 @@
+{
+  "exampleId": "invalid.type-mismatch",
+  "title": "Invalid connection: material output into vector input",
+  "expectedStatus": "invalid",
+  "expectedDiagnostic": "PORT_TYPE_MISMATCH",
+  "description": "A MaterialRef output is connected to a Vector2 input. The glyphs may be recognized, but the semantic composition is not type-compatible."
+}

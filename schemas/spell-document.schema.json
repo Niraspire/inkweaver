@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane.example/schemas/spell-document.schema.json",
+  "title": "SpellDocument",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "schemaVersion",
+    "catalogVersions",
+    "canvas",
+    "strokes",
+    "glyphInstances",
+    "connectors",
+    "boundaries"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "catalogVersions": {
+      "type": "object",
+      "required": [
+        "ontology",
+        "glyphs",
+        "operations",
+        "rules"
+      ],
+      "properties": {
+        "ontology": {
+          "type": "string"
+        },
+        "glyphs": {
+          "type": "string"
+        },
+        "operations": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "coordinateSpace"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "coordinateSpace": {
+          "type": "string",
+          "enum": [
+            "normalized",
+            "canvas_units"
+          ]
+        },
+        "background": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "strokes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "points",
+          "style"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "pressure": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "t": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "style": {
+            "type": "object",
+            "required": [
+              "width",
+              "ink"
+            ],
+            "properties": {
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "ink": {
+                "type": "string"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "glyphInstances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "glyphId",
+          "strokeIds",
+          "transform",
+          "recognition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "glyphId": {
+            "type": "string"
+          },
+          "strokeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transform": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "rotation",
+              "scale"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "rotation": {
+                "type": "number"
+              },
+              "scale": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "recognition": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "unclassified",
+                  "candidate",
+                  "confirmed",
+                  "ambiguous",
+                  "rejected"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmedByUser": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "config": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fromGlyphId",
+          "fromPort",
+          "toGlyphId",
+          "toPort",
+          "edgeType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fromGlyphId": {
+            "type": "string"
+          },
+          "fromPort": {
+            "type": "string"
+          },
+          "toGlyphId": {
+            "type": "string"
+          },
+          "toPort": {
+            "type": "string"
+          },
+          "edgeType": {
+            "type": "string",
+            "enum": [
+              "data_flow",
+              "control_flow",
+              "relation",
+              "constraint",
+              "activation"
+            ]
+          },
+          "strokeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "strokeIds",
+          "closed",
+          "boundaryType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "strokeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "boundaryType": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "anchorGlyphId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

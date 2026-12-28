@@ -1,0 +1,284 @@
+{
+  "catalogId": "arcane.rules",
+  "version": "0.1.0",
+  "status": "starter",
+  "evaluationModel": "declarative-predicate-and-effect-ast",
+  "rules": [
+    {
+      "id": "rule.entity.select.requires-reference",
+      "version": 1,
+      "status": "canonical",
+      "domain": "perception_information",
+      "description": "Entity selection requires a resolvable entity reference.",
+      "when": {
+        "operatorId": "entity.select"
+      },
+      "requires": [
+        {
+          "op": "exists",
+          "path": "inputs.query"
+        },
+        {
+          "op": "type_compatible",
+          "left": "inputs.query",
+          "right": "EntityQuery"
+        }
+      ],
+      "effects": [
+        {
+          "op": "produce_output",
+          "name": "entity",
+          "valueFrom": "inputs.query"
+        }
+      ],
+      "costRef": null,
+      "diagnostics": {
+        "failureCode": "UNRESOLVED_TARGET",
+        "message": "Target entity belum dapat diidentifikasi."
+      }
+    },
+    {
+      "id": "rule.force.apply.valid-target-and-duration",
+      "version": 1,
+      "status": "canonical",
+      "domain": "force_energy",
+      "description": "Force application needs a target, vector, and positive bounded duration.",
+      "when": {
+        "operatorId": "force.apply"
+      },
+      "requires": [
+        {
+          "op": "exists",
+          "path": "inputs.target"
+        },
+        {
+          "op": "exists",
+          "path": "inputs.force"
+        },
+        {
+          "op": "greater_than",
+          "path": "inputs.duration",
+          "value": 0
+        },
+        {
+          "op": "less_than_or_equal",
+          "path": "inputs.duration",
+          "valueRef": "limits.max_duration"
+        },
+        {
+          "op": "has_capability",
+          "target": "inputs.target",
+          "capability": "force_affected"
+        }
+      ],
+      "effects": [
+        {
+          "op": "apply_transform",
+          "transformId": "kinematics.apply_vector_influence",
+          "targetFrom": "inputs.target",
+          "parameters": {
+            "forceFrom": "inputs.force",
+            "durationFrom": "inputs.duration"
+          }
+        },
+        {
+          "op": "emit_event",
+          "eventType": "entity.influence.applied"
+        }
+      ],
+      "costRef": "cost.force_apply",
+      "invariants": [
+        {
+          "op": "state_change_has_provenance"
+        }
+      ],
+      "diagnostics": {
+        "failureCode": "RULE_PRECONDITION_FAILED",
+        "message": "Target, vector, atau durasi tidak memenuhi syarat operasi."
+      }
+    },
+    {
+      "id": "rule.spatial.mapping.requires-two-valid-anchors",
+      "version": 1,
+      "status": "experimental",
+      "domain": "spatial",
+      "description": "Spatial correspondence requires two valid, distinct, compatible anchors.",
+      "when": {
+        "operatorId": "space.define_correspondence"
+      },
+      "requires": [
+        {
+          "op": "exists",
+          "path": "inputs.source"
+        },
+        {
+          "op": "exists",
+          "path": "inputs.destination"
+        },
+        {
+          "op": "property_matches",
+          "target": "inputs.source",
+          "property": "is_valid",
+          "value": true
+        },
+        {
+          "op": "property_matches",
+          "target": "inputs.destination",
+          "property": "is_valid",
+          "value": true
+        },
+        {
+          "op": "not_equals_ref",
+          "left": "inputs.source",
+          "right": "inputs.destination"
+        },
+        {
+          "op": "has_capability",
+          "target": "world",
+          "capability": "spatial_mapping"
+        }
+      ],
+      "effects": [
+        {
+          "op": "produce_output",
+          "name": "mapping",
+          "valueFrom": "derived.spatial_mapping"
+        }
+      ],
+      "costRef": "cost.spatial_mapping",
+      "diagnostics": {
+        "failureCode": "MISSING_CAPABILITY",
+        "message": "Ruleset ini belum mengizinkan spatial mapping atau anchor belum memenuhi syarat."
+      }
+    },
+    {
+      "id": "rule.spatial.transfer.preserves-identity-and-clear-destination",
+      "version": 1,
+      "status": "experimental",
+      "domain": "spatial",
+      "description": "Applying a spatial mapping requires identity token and unoccupied valid destination.",
+      "when": {
+        "operatorId": "state.apply_spatial_mapping"
+      },
+      "requires": [
+        {
+          "op": "exists",
+          "path": "inputs.target"
+        },
+        {
+          "op": "exists",
+          "path": "inputs.mapping"
+        },
+        {
+          "op": "exists",
+          "path": "inputs.identity"
+        },
+        {
+          "op": "destination_is_clear",
+          "path": "inputs.mapping.destination"
+        },
+        {
+          "op": "identity_matches",
+          "entity": "inputs.target",
+          "token": "inputs.identity"
+        },
+        {
+          "op": "has_capability",
+          "target": "world",
+          "capability": "spatial_transfer"
+        }
+      ],
+      "effects": [
+        {
+          "op": "apply_transform",
+          "transformId": "spatial.apply_mapping_atomically",
+          "targetFrom": "inputs.target",
+          "mappingFrom": "inputs.mapping"
+        },
+        {
+          "op": "emit_event",
+          "eventType": "entity.spatial_state.changed"
+        }
+      ],
+      "costRef": "cost.spatial_transfer",
+      "invariants": [
+        {
+          "op": "identity_preserved"
+        },
+        {
+          "op": "destination_occupied_by_target"
+        }
+      ],
+      "diagnostics": {
+        "failureCode": "DESTINATION_OCCUPIED",
+        "message": "Tujuan tidak tersedia atau identity target tidak dapat dipertahankan."
+      }
+    },
+    {
+      "id": "rule.biological.restoration.requires-fictional-template",
+      "version": 1,
+      "status": "experimental",
+      "domain": "biological",
+      "description": "Fictional restoration requires a simulated organism, reference pattern, and identity preservation.",
+      "when": {
+        "operatorId": "biological.restore_toward_pattern"
+      },
+      "requires": [
+        {
+          "op": "exists",
+          "path": "inputs.target"
+        },
+        {
+          "op": "exists",
+          "path": "inputs.pattern"
+        },
+        {
+          "op": "exists",
+          "path": "inputs.identity"
+        },
+        {
+          "op": "identity_matches",
+          "entity": "inputs.target",
+          "token": "inputs.identity"
+        },
+        {
+          "op": "has_capability",
+          "target": "world",
+          "capability": "fictional_state_restoration"
+        }
+      ],
+      "effects": [
+        {
+          "op": "apply_transform",
+          "transformId": "fictional_biology.restore_toward_pattern",
+          "targetFrom": "inputs.target",
+          "patternFrom": "inputs.pattern"
+        },
+        {
+          "op": "emit_event",
+          "eventType": "fictional.organism.state.changed"
+        }
+      ],
+      "costRef": "cost.biological_restoration",
+      "invariants": [
+        {
+          "op": "identity_preserved"
+        },
+        {
+          "op": "state_change_has_provenance"
+        }
+      ],
+      "diagnostics": {
+        "failureCode": "MISSING_CAPABILITY",
+        "message": "Eksperimen restoration membutuhkan template dan capability biologis pada world ruleset."
+      }
+    }
+  ],
+  "limits": {
+    "max_duration": 100
+  },
+  "security": {
+    "allowArbitraryCode": false,
+    "allowDynamicExpressionStrings": false
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "catalogId": "arcane.operations",
+  "version": "0.1.0",
+  "status": "starter",
+  "operations": [
+    {
+      "id": "entity.select",
+      "domain": "perception_information",
+      "description": "Resolve a target reference from an explicit query/reference.",
+      "inputs": [
+        {
+          "id": "query",
+          "type": "EntityQuery",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "entity",
+          "type": "EntityRef"
+        }
+      ],
+      "handler": "entity.select",
+      "purity": "read",
+      "costRef": null
+    },
+    {
+      "id": "entity.observe",
+      "domain": "perception_information",
+      "description": "Read allowed properties of a target entity into an Observation.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "EntityRef",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "type": "Observation"
+        }
+      ],
+      "handler": "entity.observe",
+      "purity": "read",
+      "costRef": "cost.observe"
+    },
+    {
+      "id": "entity.capture_identity",
+      "domain": "perception_information",
+      "description": "Capture a stable identity token for an entity when allowed by world rules.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "EntityRef",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "identity",
+          "type": "IdentityToken"
+        }
+      ],
+      "handler": "entity.capture_identity",
+      "purity": "read",
+      "costRef": "cost.observe"
+    },
+    {
+      "id": "force.apply",
+      "domain": "force_energy",
+      "description": "Apply a declared vector influence to an entity for a bounded duration.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "EntityRef",
+          "required": true
+        },
+        {
+          "id": "force",
+          "type": "Vector2",
+          "required": true
+        },
+        {
+          "id": "duration",
+          "type": "Duration",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "type": "EntityRef"
+        }
+      ],
+      "handler": "force.apply",
+      "purity": "stateful",
+      "costRef": "cost.force_apply"
+    },
+    {
+      "id": "state.snapshot",
+      "domain": "perception_information",
+      "description": "Create an immutable snapshot of selected entity state.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "EntityRef",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "snapshot",
+          "type": "StateSnapshot"
+        }
+      ],
+      "handler": "state.snapshot",
+      "purity": "read",
+      "costRef": "cost.observe"
+    },
+    {
+      "id": "space.resolve_anchor",
+      "domain": "spatial",
+      "description": "Resolve a valid source or destination spatial anchor.",
+      "inputs": [
+        {
+          "id": "location",
+          "type": "LocationRef",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "anchor",
+          "type": "LocationRef"
+        }
+      ],
+      "handler": "space.resolve_anchor",
+      "purity": "read",
+      "costRef": "cost.spatial_query",
+      "status": "experimental"
+    },
+    {
+      "id": "space.define_correspondence",
+      "domain": "spatial",
+      "description": "Create a validated mapping between two anchors under spatial rules.",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "LocationRef",
+          "required": true
+        },
+        {
+          "id": "destination",
+          "type": "LocationRef",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mapping",
+          "type": "SpatialMapping"
+        }
+      ],
+      "handler": "space.define_correspondence",
+      "purity": "stateful",
+      "costRef": "cost.spatial_mapping",
+      "status": "experimental"
+    },
+    {
+      "id": "state.apply_spatial_mapping",
+      "domain": "spatial",
+      "description": "Apply a permitted spatial mapping to an entity position while enforcing identity and destination constraints.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "EntityRef",
+          "required": true
+        },
+        {
+          "id": "mapping",
+          "type": "SpatialMapping",
+          "required": true
+        },
+        {
+          "id": "identity",
+          "type": "IdentityToken",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "type": "EntityRef"
+        }
+      ],
+      "handler": "state.apply_spatial_mapping",
+      "purity": "stateful",
+      "costRef": "cost.spatial_transfer",
+      "status": "experimental"
+    },
+    {
+      "id": "biological.observe_structure",
+      "domain": "biological",
+      "description": "Read the state of a fictional organism structure for a sandbox scenario.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "OrganismRef",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "observation",
+          "type": "Observation"
+        }
+      ],
+      "handler": "biological.observe_structure",
+      "purity": "read",
+      "costRef": "cost.observe",
+      "status": "experimental"
+    },
+    {
+      "id": "biological.restore_toward_pattern",
+      "domain": "biological",
+      "description": "Apply a fictional state restoration toward a supplied reference pattern in a simulated organism.",
+      "inputs": [
+        {
+          "id": "target",
+          "type": "OrganismRef",
+          "required": true
+        },
+        {
+          "id": "pattern",
+          "type": "MaterialPattern",
+          "required": true
+        },
+        {
+          "id": "identity",
+          "type": "IdentityToken",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "type": "OrganismRef"
+        }
+      ],
+      "handler": "biological.restore_toward_pattern",
+      "purity": "stateful",
+      "costRef": "cost.biological_restoration",
+      "status": "experimental"
+    }
+  ],
+  "costs": [
+    {
+      "id": "cost.observe",
+      "resource": "arcane_work",
+      "formula": "base + target_complexity_factor"
+    },
+    {
+      "id": "cost.force_apply",
+      "resource": "arcane_work",
+      "formula": "base + magnitude(force) * duration * target_resistance_factor"
+    },
+    {
+      "id": "cost.spatial_query",
+      "resource": "arcane_work",
+      "formula": "base + anchor_resolution_factor"
+    },
+    {
+      "id": "cost.spatial_mapping",
+      "resource": "arcane_work",
+      "formula": "base + mapping_complexity_factor"
+    },
+    {
+      "id": "cost.spatial_transfer",
+      "resource": "arcane_work",
+      "formula": "base + distance_factor + mass_class_factor"
+    },
+    {
+      "id": "cost.biological_restoration",
+      "resource": "arcane_work",
+      "formula": "base + pattern_difference_factor"
+    }
+  ],
+  "notes": [
+    "Handler identifiers refer to trusted code modules; never resolve arbitrary source code from catalog files.",
+    "Spatial and biological operations are experimental, gated by their ruleset capabilities.",
+    "These definitions represent fictional simulation behavior only."
+  ]
+}

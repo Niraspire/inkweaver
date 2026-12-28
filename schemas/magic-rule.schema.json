@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane.example/schemas/magic-rule.schema.json",
+  "title": "MagicRule",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "status",
+    "domain",
+    "description",
+    "when",
+    "requires",
+    "effects"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "canonical",
+        "experimental",
+        "deprecated"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "when": {
+      "type": "object",
+      "required": [
+        "operatorId"
+      ],
+      "properties": {
+        "operatorId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expression"
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "op"
+        ],
+        "properties": {
+          "op": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "costRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expression"
+      }
+    },
+    "diagnostics": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "expression": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "not",
+            "equals",
+            "not_equals",
+            "greater_than",
+            "less_than",
+            "less_than_or_equal",
+            "in_range",
+            "exists",
+            "has_capability",
+            "type_compatible",
+            "resource_available",
+            "within_boundary",
+            "property_matches",
+            "destination_is_clear",
+            "identity_matches",
+            "not_equals_ref",
+            "state_change_has_provenance",
+            "identity_preserved",
+            "destination_occupied_by_target",
+            "no_unexplained_effect",
+            "resource_budget_balanced"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

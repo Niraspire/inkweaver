@@ -1,0 +1,364 @@
+{
+  "catalogId": "arcane.ontology",
+  "version": "0.1.0",
+  "status": "starter",
+  "description": "Starter ontology for the original Arcane Systems Engine fictional simulation world.",
+  "domains": [
+    {
+      "id": "material",
+      "label": "Material",
+      "description": "Substances and material samples.",
+      "tags": [
+        "substance",
+        "composition"
+      ]
+    },
+    {
+      "id": "force_energy",
+      "label": "Force & Energy",
+      "description": "Influences, movement, and energy-like state changes.",
+      "tags": [
+        "force",
+        "motion",
+        "energy"
+      ]
+    },
+    {
+      "id": "spatial",
+      "label": "Spatial",
+      "description": "Locations, regions, anchors, and mappings.",
+      "tags": [
+        "location",
+        "mapping"
+      ]
+    },
+    {
+      "id": "temporal",
+      "label": "Temporal",
+      "description": "Duration, delay, ordering, and persistence.",
+      "tags": [
+        "time",
+        "duration"
+      ]
+    },
+    {
+      "id": "biological",
+      "label": "Biological",
+      "description": "Fictional organism structures and state patterns.",
+      "tags": [
+        "organism",
+        "restoration"
+      ]
+    },
+    {
+      "id": "perception_information",
+      "label": "Perception & Information",
+      "description": "Observation, identity, signals, and information.",
+      "tags": [
+        "observation",
+        "identity"
+      ]
+    },
+    {
+      "id": "control_logic",
+      "label": "Control Logic",
+      "description": "Sequence, condition, repetition, and reusable program structure.",
+      "tags": [
+        "sequence",
+        "condition",
+        "loop"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "MaterialRef",
+      "kind": "reference",
+      "description": "Reference to a material sample."
+    },
+    {
+      "id": "EntityRef",
+      "kind": "reference",
+      "description": "Reference to a world entity."
+    },
+    {
+      "id": "EntityQuery",
+      "kind": "query",
+      "description": "Explicit query for resolving a target entity in the current world."
+    },
+    {
+      "id": "OrganismRef",
+      "kind": "reference",
+      "description": "Reference to a fictional organism entity."
+    },
+    {
+      "id": "LocationRef",
+      "kind": "reference",
+      "description": "Reference to a world location."
+    },
+    {
+      "id": "RegionRef",
+      "kind": "reference",
+      "description": "Reference to a spatial region."
+    },
+    {
+      "id": "Vector2",
+      "kind": "value",
+      "unit": "world_unit_per_tick",
+      "description": "Two-dimensional directional vector."
+    },
+    {
+      "id": "Scalar",
+      "kind": "value",
+      "description": "Finite numeric scalar."
+    },
+    {
+      "id": "Duration",
+      "kind": "value",
+      "unit": "tick",
+      "description": "Positive simulation duration."
+    },
+    {
+      "id": "Boolean",
+      "kind": "value",
+      "description": "Boolean value."
+    },
+    {
+      "id": "IdentityToken",
+      "kind": "value",
+      "description": "Token preserving entity identity across approved transformations."
+    },
+    {
+      "id": "StateSnapshot",
+      "kind": "value",
+      "description": "Immutable snapshot of entity state."
+    },
+    {
+      "id": "MaterialPattern",
+      "kind": "value",
+      "description": "Fictional material composition/template pattern."
+    },
+    {
+      "id": "SpatialMapping",
+      "kind": "value",
+      "description": "Validated mapping between spatial anchors."
+    },
+    {
+      "id": "Observation",
+      "kind": "value",
+      "description": "Result of an observation operation."
+    },
+    {
+      "id": "WorldEvent",
+      "kind": "value",
+      "description": "Runtime event reference."
+    }
+  ],
+  "entityKinds": [
+    {
+      "id": "material_sample",
+      "domain": "material",
+      "label": "Material Sample",
+      "properties": [
+        "composition",
+        "mass_class",
+        "temperature_state",
+        "integrity"
+      ]
+    },
+    {
+      "id": "movable_object",
+      "domain": "material",
+      "label": "Movable Object",
+      "properties": [
+        "position",
+        "velocity",
+        "integrity",
+        "identity"
+      ]
+    },
+    {
+      "id": "spatial_anchor",
+      "domain": "spatial",
+      "label": "Spatial Anchor",
+      "properties": [
+        "position",
+        "is_valid",
+        "is_occupied"
+      ]
+    },
+    {
+      "id": "fictional_organism",
+      "domain": "biological",
+      "label": "Fictional Organism",
+      "properties": [
+        "structure_state",
+        "identity",
+        "integrity"
+      ]
+    },
+    {
+      "id": "ward_construct",
+      "domain": "force_energy",
+      "label": "Ward Construct",
+      "properties": [
+        "integrity",
+        "resistance_class",
+        "boundary"
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "position",
+      "type": "Vector2",
+      "mutability": "mutable",
+      "domain": "spatial"
+    },
+    {
+      "id": "velocity",
+      "type": "Vector2",
+      "mutability": "mutable",
+      "domain": "force_energy"
+    },
+    {
+      "id": "composition",
+      "type": "MaterialPattern",
+      "mutability": "read_only",
+      "domain": "material"
+    },
+    {
+      "id": "mass_class",
+      "type": "Scalar",
+      "mutability": "read_only",
+      "domain": "material"
+    },
+    {
+      "id": "temperature_state",
+      "type": "Scalar",
+      "mutability": "mutable",
+      "domain": "force_energy"
+    },
+    {
+      "id": "integrity",
+      "type": "Scalar",
+      "mutability": "mutable",
+      "domain": "force_energy"
+    },
+    {
+      "id": "identity",
+      "type": "IdentityToken",
+      "mutability": "read_only",
+      "domain": "perception_information"
+    },
+    {
+      "id": "is_valid",
+      "type": "Boolean",
+      "mutability": "derived",
+      "domain": "spatial"
+    },
+    {
+      "id": "is_occupied",
+      "type": "Boolean",
+      "mutability": "derived",
+      "domain": "spatial"
+    },
+    {
+      "id": "structure_state",
+      "type": "MaterialPattern",
+      "mutability": "mutable",
+      "domain": "biological"
+    }
+  ],
+  "relations": [
+    {
+      "id": "feeds_into",
+      "from": "OperationOutput",
+      "to": "OperationInput",
+      "directed": true
+    },
+    {
+      "id": "targets",
+      "from": "Operation",
+      "to": "EntityRef",
+      "directed": true
+    },
+    {
+      "id": "transforms",
+      "from": "Operation",
+      "to": "StateProperty",
+      "directed": true
+    },
+    {
+      "id": "anchors_to",
+      "from": "SpatialMapping",
+      "to": "LocationRef",
+      "directed": true
+    },
+    {
+      "id": "preserves_identity_of",
+      "from": "IdentityToken",
+      "to": "EntityRef",
+      "directed": true
+    },
+    {
+      "id": "within_boundary",
+      "from": "Node",
+      "to": "Boundary",
+      "directed": true
+    },
+    {
+      "id": "activates",
+      "from": "Activation",
+      "to": "Boundary",
+      "directed": true
+    }
+  ],
+  "axioms": [
+    {
+      "id": "W-01",
+      "name": "State Explicitness",
+      "statement": "Only identified state may be transformed."
+    },
+    {
+      "id": "W-02",
+      "name": "Valid Inputs",
+      "statement": "Operations require type-compatible inputs."
+    },
+    {
+      "id": "W-03",
+      "name": "Resource Accounting",
+      "statement": "Operations with a declared cost require available arcane_work."
+    },
+    {
+      "id": "W-04",
+      "name": "Boundary Scope",
+      "statement": "Effects are limited to declared target and boundary scope."
+    },
+    {
+      "id": "W-05",
+      "name": "Identity Preservation",
+      "statement": "Entity transformations must declare identity preservation or replacement."
+    },
+    {
+      "id": "W-06",
+      "name": "Deterministic Mode",
+      "statement": "Same input state, IR, seed, and version tuple produce the same output."
+    },
+    {
+      "id": "W-07",
+      "name": "No Silent Creation",
+      "statement": "Entity/material creation requires an explicit world rule and accounted cost."
+    },
+    {
+      "id": "W-08",
+      "name": "Traceable Effects",
+      "statement": "Every world-state delta has event and rule/operator provenance."
+    }
+  ],
+  "notes": [
+    "These domains and axioms are original product design, not canonical Witch Hat Atelier terminology.",
+    "Teleportation and restoration are research objectives, not built-in outcomes.",
+    "Flame is represented as a phenomenon/field or energy state, not a material sample by default."
+  ]
+}

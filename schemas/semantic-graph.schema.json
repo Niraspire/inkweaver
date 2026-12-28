@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane.example/schemas/semantic-graph.schema.json",
+  "title": "SemanticGraph",
+  "type": "object",
+  "required": [
+    "graphVersion",
+    "spellId",
+    "nodes",
+    "edges",
+    "boundaries"
+  ],
+  "properties": {
+    "graphVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "spellId": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "semanticId",
+          "sourceGlyphInstanceId",
+          "ports"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "input",
+              "operation",
+              "modifier",
+              "control",
+              "target",
+              "boundary",
+              "subgraph"
+            ]
+          },
+          "semanticId": {
+            "type": "string"
+          },
+          "sourceGlyphInstanceId": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "direction",
+                "type"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "input",
+                    "output"
+                  ]
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "config": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fromNodeId",
+          "fromPortId",
+          "toNodeId",
+          "toPortId",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fromNodeId": {
+            "type": "string"
+          },
+          "fromPortId": {
+            "type": "string"
+          },
+          "toNodeId": {
+            "type": "string"
+          },
+          "toPortId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "data_flow",
+              "control_flow",
+              "relation",
+              "constraint",
+              "activation",
+              "containment"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sourceBoundaryId",
+          "nodeIds",
+          "activationRequired"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sourceBoundaryId": {
+            "type": "string"
+          },
+          "nodeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "activationRequired": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sourceMap": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane.example/schemas/glyph-definition.schema.json",
+  "title": "GlyphDefinition",
+  "type": "object",
+  "required": [
+    "id",
+    "family",
+    "binding",
+    "ports",
+    "visualSpec",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "domain_sigil",
+        "operation_sign",
+        "relation_glyph",
+        "modifier_glyph",
+        "control_glyph",
+        "boundary_glyph",
+        "activation_glyph",
+        "annotation_glyph"
+      ]
+    },
+    "binding": {
+      "type": "object"
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "direction",
+          "type",
+          "required"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "input",
+              "output",
+              "bidirectional"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "multiplicity": {
+            "type": "string",
+            "enum": [
+              "one",
+              "many"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "visualSpec": {
+      "type": "object",
+      "required": [
+        "shapeId"
+      ],
+      "properties": {
+        "shapeId": {
+          "type": "string"
+        },
+        "strokeCountRange": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": true
+    },
+    "learningTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "experimental",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "provenance": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

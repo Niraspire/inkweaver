@@ -1,0 +1,109 @@
+{
+  "version": "0.1.0",
+  "stages": [
+    {
+      "id": "first-principles",
+      "title": "First Principles",
+      "concepts": [
+        "inputs",
+        "outputs",
+        "data-types",
+        "references"
+      ],
+      "unlocks": [
+        "domain_sigil",
+        "basic_operation"
+      ]
+    },
+    {
+      "id": "material-studies",
+      "title": "Material Studies",
+      "concepts": [
+        "properties",
+        "state",
+        "observation"
+      ],
+      "unlocks": [
+        "observation_operations",
+        "property_constraints"
+      ]
+    },
+    {
+      "id": "force-studies",
+      "title": "Force Studies",
+      "concepts": [
+        "functions",
+        "parameters",
+        "state-transformation"
+      ],
+      "unlocks": [
+        "modifier_glyph",
+        "force_operations"
+      ]
+    },
+    {
+      "id": "composition",
+      "title": "Composition",
+      "concepts": [
+        "data-flow",
+        "dependencies",
+        "sequencing",
+        "modularity"
+      ],
+      "unlocks": [
+        "connectors",
+        "subgraphs"
+      ]
+    },
+    {
+      "id": "conditional-arts",
+      "title": "Conditional Arts",
+      "concepts": [
+        "boolean-logic",
+        "predicates",
+        "branching"
+      ],
+      "unlocks": [
+        "condition_glyph"
+      ]
+    },
+    {
+      "id": "repetition",
+      "title": "Repetition",
+      "concepts": [
+        "iteration",
+        "termination",
+        "loop-invariants"
+      ],
+      "unlocks": [
+        "bounded_loop_glyph"
+      ]
+    },
+    {
+      "id": "spatial-research",
+      "title": "Spatial Research",
+      "concepts": [
+        "coordinates",
+        "mapping",
+        "constraints"
+      ],
+      "unlocks": [
+        "spatial_domain_experimental"
+      ]
+    },
+    {
+      "id": "mastery",
+      "title": "Mastery Trials",
+      "concepts": [
+        "debugging",
+        "testing",
+        "optimization",
+        "equivalence"
+      ],
+      "unlocks": [
+        "advanced_constraints",
+        "experiment_comparison"
+      ]
+    }
+  ]
+}

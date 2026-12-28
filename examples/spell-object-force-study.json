@@ -1,0 +1,207 @@
+{
+  "id": "spell.object-force-study",
+  "title": "Object Force Study",
+  "schemaVersion": 1,
+  "catalogVersions": {
+    "ontology": "0.1.0",
+    "glyphs": "0.1.0",
+    "operations": "0.1.0",
+    "rules": "0.1.0"
+  },
+  "canvas": {
+    "width": 1200,
+    "height": 900,
+    "coordinateSpace": "canvas_units",
+    "background": "paper.base"
+  },
+  "strokes": [],
+  "glyphInstances": [
+    {
+      "id": "g-query",
+      "glyphId": "glyph.entity-query",
+      "strokeIds": [],
+      "transform": {
+        "x": 100,
+        "y": 120,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      },
+      "config": {
+        "entityId": "object-01"
+      }
+    },
+    {
+      "id": "g-select",
+      "glyphId": "glyph.select",
+      "strokeIds": [],
+      "transform": {
+        "x": 330,
+        "y": 120,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      }
+    },
+    {
+      "id": "g-force",
+      "glyphId": "glyph.apply-force",
+      "strokeIds": [],
+      "transform": {
+        "x": 610,
+        "y": 120,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      }
+    },
+    {
+      "id": "g-vector",
+      "glyphId": "glyph.vector",
+      "strokeIds": [],
+      "transform": {
+        "x": 420,
+        "y": 320,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      },
+      "config": {
+        "value": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "g-duration",
+      "glyphId": "glyph.duration",
+      "strokeIds": [],
+      "transform": {
+        "x": 610,
+        "y": 320,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      },
+      "config": {
+        "value": 5
+      }
+    },
+    {
+      "id": "g-boundary",
+      "glyphId": "glyph.boundary",
+      "strokeIds": [],
+      "transform": {
+        "x": 350,
+        "y": 540,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      }
+    },
+    {
+      "id": "g-activate",
+      "glyphId": "glyph.activate",
+      "strokeIds": [],
+      "transform": {
+        "x": 610,
+        "y": 540,
+        "rotation": 0,
+        "scale": 1
+      },
+      "recognition": {
+        "status": "confirmed",
+        "confidence": 1,
+        "confirmedByUser": true
+      }
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c1",
+      "fromGlyphId": "g-query",
+      "fromPort": "out",
+      "toGlyphId": "g-select",
+      "toPort": "query",
+      "edgeType": "data_flow",
+      "strokeIds": []
+    },
+    {
+      "id": "c2",
+      "fromGlyphId": "g-select",
+      "fromPort": "entity",
+      "toGlyphId": "g-force",
+      "toPort": "target",
+      "edgeType": "data_flow",
+      "strokeIds": []
+    },
+    {
+      "id": "c3",
+      "fromGlyphId": "g-vector",
+      "fromPort": "out",
+      "toGlyphId": "g-force",
+      "toPort": "force",
+      "edgeType": "data_flow",
+      "strokeIds": []
+    },
+    {
+      "id": "c4",
+      "fromGlyphId": "g-duration",
+      "fromPort": "out",
+      "toGlyphId": "g-force",
+      "toPort": "duration",
+      "edgeType": "data_flow",
+      "strokeIds": []
+    },
+    {
+      "id": "c5",
+      "fromGlyphId": "g-boundary",
+      "fromPort": "scope",
+      "toGlyphId": "g-activate",
+      "toPort": "scope",
+      "edgeType": "activation",
+      "strokeIds": []
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "ring-1",
+      "strokeIds": [],
+      "closed": true,
+      "boundaryType": "execution_scope",
+      "tolerance": 0.03
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "text": "Serializable composition fixture. Raw drawing strokes are omitted; all glyph identities are user-confirmed in this fixture. The runtime still needs a world fixture containing object-01 and arcane_work.",
+      "anchorGlyphId": "g-force"
+    }
+  ]
+}

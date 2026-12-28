@@ -1,0 +1,411 @@
+{
+  "catalogId": "arcane.glyphs",
+  "version": "0.1.0",
+  "status": "starter",
+  "visualStyle": "original-ink-glyph-language",
+  "families": [
+    {
+      "id": "domain_sigil",
+      "label": "Domain Sigil",
+      "semanticRole": "Select a domain, medium, or target class."
+    },
+    {
+      "id": "operation_sign",
+      "label": "Operation Sign",
+      "semanticRole": "Invoke a typed operation."
+    },
+    {
+      "id": "relation_glyph",
+      "label": "Relation Glyph",
+      "semanticRole": "Declare a relationship between graph elements."
+    },
+    {
+      "id": "modifier_glyph",
+      "label": "Modifier Glyph",
+      "semanticRole": "Provide a parameter or constraint."
+    },
+    {
+      "id": "control_glyph",
+      "label": "Control Glyph",
+      "semanticRole": "Declare sequence, condition, or bounded repetition."
+    },
+    {
+      "id": "boundary_glyph",
+      "label": "Boundary Glyph",
+      "semanticRole": "Define scope for a construction."
+    },
+    {
+      "id": "activation_glyph",
+      "label": "Activation Glyph",
+      "semanticRole": "Declare activation condition or trigger."
+    },
+    {
+      "id": "annotation_glyph",
+      "label": "Annotation Glyph",
+      "semanticRole": "Provide literal or reference metadata."
+    }
+  ],
+  "glyphs": [
+    {
+      "id": "glyph.material",
+      "family": "domain_sigil",
+      "binding": {
+        "domain": "material"
+      },
+      "ports": [
+        {
+          "id": "out",
+          "direction": "output",
+          "type": "MaterialRef",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-material-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "data-types",
+        "inputs"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.force-energy",
+      "family": "domain_sigil",
+      "binding": {
+        "domain": "force_energy"
+      },
+      "ports": [
+        {
+          "id": "out",
+          "direction": "output",
+          "type": "EntityRef",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-force-mark-01",
+        "strokeCountRange": [
+          2,
+          10
+        ]
+      },
+      "learningTags": [
+        "state",
+        "operations"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.spatial",
+      "family": "domain_sigil",
+      "binding": {
+        "domain": "spatial"
+      },
+      "ports": [
+        {
+          "id": "out",
+          "direction": "output",
+          "type": "LocationRef",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-spatial-mark-01",
+        "strokeCountRange": [
+          3,
+          10
+        ]
+      },
+      "learningTags": [
+        "coordinates",
+        "transformation"
+      ],
+      "status": "experimental"
+    },
+    {
+      "id": "glyph.observe",
+      "family": "operation_sign",
+      "binding": {
+        "operationId": "entity.observe"
+      },
+      "ports": [
+        {
+          "id": "target",
+          "direction": "input",
+          "type": "EntityRef",
+          "required": true
+        },
+        {
+          "id": "result",
+          "direction": "output",
+          "type": "Observation",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-observe-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "function",
+        "read-operation"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.select",
+      "family": "operation_sign",
+      "binding": {
+        "operationId": "entity.select"
+      },
+      "ports": [
+        {
+          "id": "query",
+          "direction": "input",
+          "type": "EntityQuery",
+          "required": true
+        },
+        {
+          "id": "entity",
+          "direction": "output",
+          "type": "EntityRef",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-select-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "input",
+        "reference"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.apply-force",
+      "family": "operation_sign",
+      "binding": {
+        "operationId": "force.apply"
+      },
+      "ports": [
+        {
+          "id": "target",
+          "direction": "input",
+          "type": "EntityRef",
+          "required": true
+        },
+        {
+          "id": "force",
+          "direction": "input",
+          "type": "Vector2",
+          "required": true
+        },
+        {
+          "id": "duration",
+          "direction": "input",
+          "type": "Duration",
+          "required": true
+        },
+        {
+          "id": "result",
+          "direction": "output",
+          "type": "EntityRef",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-force-operation-01",
+        "strokeCountRange": [
+          3,
+          12
+        ]
+      },
+      "learningTags": [
+        "function",
+        "parameters",
+        "state"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.boundary",
+      "family": "boundary_glyph",
+      "binding": {
+        "boundaryType": "execution_scope"
+      },
+      "ports": [
+        {
+          "id": "scope",
+          "direction": "output",
+          "type": "RegionRef",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-boundary-ring-01",
+        "strokeCountRange": [
+          1,
+          20
+        ]
+      },
+      "learningTags": [
+        "scope",
+        "context"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.activate",
+      "family": "activation_glyph",
+      "binding": {
+        "activationType": "explicit_run"
+      },
+      "ports": [
+        {
+          "id": "scope",
+          "direction": "input",
+          "type": "RegionRef",
+          "required": true
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-activation-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "events",
+        "execution"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.parameter",
+      "family": "modifier_glyph",
+      "binding": {
+        "parameterType": "literal"
+      },
+      "ports": [
+        {
+          "id": "value",
+          "direction": "output",
+          "type": "Scalar",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-parameter-mark-01",
+        "strokeCountRange": [
+          1,
+          6
+        ]
+      },
+      "learningTags": [
+        "parameters",
+        "values"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.entity-query",
+      "family": "domain_sigil",
+      "binding": {
+        "valueType": "EntityQuery"
+      },
+      "ports": [
+        {
+          "id": "out",
+          "direction": "output",
+          "type": "EntityQuery",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-entity-query-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "inputs",
+        "references",
+        "query"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.vector",
+      "family": "annotation_glyph",
+      "binding": {
+        "valueType": "Vector2"
+      },
+      "ports": [
+        {
+          "id": "out",
+          "direction": "output",
+          "type": "Vector2",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-vector-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "parameters",
+        "vectors"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "glyph.duration",
+      "family": "annotation_glyph",
+      "binding": {
+        "valueType": "Duration"
+      },
+      "ports": [
+        {
+          "id": "out",
+          "direction": "output",
+          "type": "Duration",
+          "required": false
+        }
+      ],
+      "visualSpec": {
+        "shapeId": "original-duration-mark-01",
+        "strokeCountRange": [
+          2,
+          8
+        ]
+      },
+      "learningTags": [
+        "parameters",
+        "time"
+      ],
+      "status": "available"
+    }
+  ],
+  "recognitionPolicy": {
+    "unconfirmedGlyphsExecutable": false,
+    "lowConfidenceRequiresManualConfirmation": true,
+    "artworkMustBeOriginal": true
+  }
+}

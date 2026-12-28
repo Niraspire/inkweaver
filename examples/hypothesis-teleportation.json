@@ -1,0 +1,34 @@
+{
+  "exampleId": "hypothesis.teleportation",
+  "title": "Spatial Relocation Hypothesis",
+  "status": "hypothesis",
+  "goal": "Relocate a selected movable object from a source anchor to an unoccupied destination while preserving its identity and required state.",
+  "not_a_builtin_spell": true,
+  "required_capabilities": [
+    "spatial_mapping",
+    "spatial_transfer"
+  ],
+  "candidate_operations": [
+    "entity.select",
+    "entity.capture_identity",
+    "space.resolve_anchor",
+    "space.define_correspondence",
+    "state.apply_spatial_mapping"
+  ],
+  "logical_requirements": [
+    "Target entity is explicitly selected.",
+    "Source and destination anchors are valid and distinct.",
+    "A ruleset-approved spatial correspondence exists.",
+    "Destination is unoccupied and within allowed scenario boundaries.",
+    "Identity token matches the selected entity.",
+    "The transfer commits atomically and records provenance."
+  ],
+  "expected_failure_when_capability_missing": "MISSING_CAPABILITY",
+  "research_questions": [
+    "Can an approved material-mediated relation produce or assist a spatial mapping in this ruleset?",
+    "Which entity properties must be preserved?",
+    "How does distance affect resource cost?",
+    "What happens when the destination becomes occupied before commit?"
+  ],
+  "safety_note": "Fictional game-system hypothesis only; not a real-world teleportation method."
+}

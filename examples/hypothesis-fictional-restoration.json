@@ -1,0 +1,25 @@
+{
+  "exampleId": "hypothesis.fictional-restoration",
+  "title": "Fictional Structure Restoration Hypothesis",
+  "status": "hypothesis",
+  "goal": "Move a simulated fictional organism state toward a known reference pattern while preserving entity identity.",
+  "not_a_builtin_spell": true,
+  "required_capabilities": [
+    "fictional_state_restoration"
+  ],
+  "candidate_operations": [
+    "entity.select",
+    "biological.observe_structure",
+    "state.snapshot",
+    "biological.restore_toward_pattern"
+  ],
+  "logical_requirements": [
+    "Target is a fictional_organism entity in the sandbox.",
+    "A reference pattern is available.",
+    "Identity is explicitly captured and checked.",
+    "The transformation is allowed by the current biological ruleset.",
+    "Resource cost and allowed state delta are validated."
+  ],
+  "expected_failure_when_capability_missing": "MISSING_CAPABILITY",
+  "safety_note": "Fictional simulation only; this is not medical information or a real healing procedure."
+}
